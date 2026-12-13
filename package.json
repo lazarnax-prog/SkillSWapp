@@ -1,0 +1,26 @@
+{
+  "name": "skillswap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SkillSwap — entraide technique instantanée entre étudiants, par micro-sessions de 10 à 15 minutes.",
+  "workspaces": [
+    "packages/*",
+    "backend",
+    "mobile"
+  ],
+  "scripts": {
+    "build:shared": "npm run build -w @skillswap/shared",
+    "dev:api": "npm run build:shared && npm run dev -w @skillswap/api",
+    "dev:mobile": "npm run build:shared && npm run start -w @skillswap/mobile",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:push": "npm run db:push -w @skillswap/api",
+    "db:seed": "npm run db:seed -w @skillswap/api",
+    "db:studio": "npm run db:studio -w @skillswap/api",
+    "setup": "npm run db:up && npm run db:push && npm run db:seed",
+    "typecheck": "npm run build:shared && npm run typecheck -w @skillswap/api && npm run typecheck -w @skillswap/mobile"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

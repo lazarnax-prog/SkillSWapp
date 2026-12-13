@@ -1,0 +1,319 @@
+===== PAGE 1 =====
+SPÉCIFICATIONS FONCTIONNELLES ET TECHNIQUES — PRODUIT LOGICIEL
+Cahier des Charges : Application SkillSwap
+Plateforme mobile d'entraide technique instantanée entre pairs sur créneaux courts de 10 à 15
+minutes
+1. Présentation Générale et Vision du Produit
+1.1 Contexte et Genèse
+Lors de leurs travaux pratiques, projets informatiques ou révisions techniques, les étudiants se
+retrouvent fréquemment bloqués sur une erreur précise (bug de compilation, requête SQL défaillante,
+problème de configuration réseau ou incompréhension algorithmique). Les canaux actuels (groupes
+de messagerie généraux, forums classiques ou tutorats planifiés) souffrent soit d'un bruit trop
+important, soit d'un délai de réponse incompatible avec l'urgence d'un blocage immédiat.
+1.2 Objectif de l'Application
+SkillSwap est une application mobile d'entraide collaborative qui met en relation directe un étudiant
+bloqué avec un pair compétent et disponible à l'instant T, autour d'une micro-session ciblée de 10 à
+15 minutes (« SOS »). L'objectif est de débloquer rapidement l'utilisateur tout en favorisant la
+compréhension pédagogique et la réciprocité entre pairs.
+Principe directeur : Des échanges courts, cadrés dans le temps et orientés vers le déblocage
+concret, afin de préserver la disponibilité des aidants et d'éviter l'assistanat prolongé.
+2. Utilisateurs Cibles et Besoins Métier
+Rôle / Profil Description Besoins principaux dans l'application
+Demandeur
+(Étudiant bloqué)
+Utilisateur confronté à un
+blocage ponctuel sur un
+exercice, un TP ou un projet
+technique.
+Publier un SOS en moins d'une minute, joindre un
+extrait de code ou une capture, trouver un aidant
+disponible rapidement et clôturer la session une fois
+débloqué.
+Aidant (Pair
+compétent)
+Étudiant maîtrisant certaines
+matières ou technologies et
+disposant de 10 à 15 minutes
+libres.
+Indiquer sa disponibilité en un clic, filtrer les SOS
+selon ses compétences, recevoir des alertes ciblées
+sans être submergé et obtenir une reconnaissance
+de son aide.
+Modérateur /
+Administrateur
+Responsable de la plateforme
+ou référent pédagogique chargé
+du bon fonctionnement.
+Gérer le référentiel des compétences/matières, traiter
+les signalements, superviser les statistiques d'usage
+et maintenir la qualité des échanges.
+3. Périmètre Fonctionnel Complet
+Cahier des Charges Applicatif — SkillSwap (v1.1) Page 1 of 6
+===== PAGE 2 =====
+3.1 Module 1 : Gestion des Comptes et Profils Utilisateurs
+Inscription et authentification : création de compte par adresse e-mail (avec vérification),
+connexion sécurisée, réinitialisation du mot de passe et gestion persistante de la session mobile.
+Profil utilisateur : nom/pseudonyme, photo ou avatar, niveau d'études / filière, courte biographie
+et statut de disponibilité en direct (interrupteur « Disponible pour aider »).
+Portefeuille de compétences : sélection des matières et technologies maîtrisées (ex. Python,
+Java, SQL, React Native, Réseaux, Linux) avec auto-évaluation du niveau (Débutant,
+Intermédiaire, Avancé) et liste des sujets sur lesquels l'utilisateur cherche souvent de l'aide.
+3.2 Module 2 : Publication et Gestion des Demandes « SOS »
+Création rapide d'un SOS : formulaire épuré comprenant un titre court, la matière/compétence
+principale (1 à 3 tags), une description concise du blocage et le niveau d'urgence.
+Partage de contexte technique : éditeur d'extrait de code avec coloration syntaxique et
+possibilité de joindre une capture d'écran du message d'erreur.
+Cycle de vie d'un SOS : gestion des états (Ouvert, En cours, Résolu, Annulé / Expiré) avec
+expiration automatique après une durée définie si aucune prise en charge n'a lieu.
+3.3 Module 3 : Découverte, Filtrage et Mise en Relation
+Fil des SOS actifs : liste en temps réel des demandes ouvertes avec affichage du sujet, de la
+durée souhaitée (10 ou 15 min) et de l'ancienneté de la demande.
+Filtres et recherche : filtrage par matière/compétence, recherche par mot-clé et vue dédiée «
+Mes compétences » mettant en avant les demandes correspondant au profil de l'aidant.
+Proposition et acceptation d'aide : un aidant clique sur « Proposer mon aide » ; le demandeur
+reçoit une notification immédiate et valide la mise en relation pour ouvrir l'espace de session.
+3.4 Module 4 : Espace de Session d'Entraide Minutée (10–15 min)
+Minuteur synchronisé : compte à rebours visible par les deux participants (10 ou 15 minutes par
+défaut), avec alerte douce à 2 minutes de la fin et possibilité unique de prolongation de 5 minutes
+sur accord mutuel.
+Messagerie instantanée enrichie : chat en direct permettant l'envoi de texte, de blocs de code
+formatés et d'images annotées.
+Communication vocale et partage d'écran (V2) : bouton d'appel audio léger et partage d'écran
+ponctuel directement dans la salle de session pour faciliter l'explication d'un bug complexe.
+Clôture et résumé de résolution : bouton « Problème résolu » ou « Terminer la session »
+invitant le demandeur à noter en une phrase ce qui a permis de débloquer la situation.
+3.5 Module 5 : Reconnaissance, Réputation et Réciprocité
+Évaluation rapide post-session : retour simple (ex. problème résolu oui/non, clarté de
+l'explication et remerciement rapide).
+Système de points d'entraide : attribution de points lorsqu'un utilisateur aide un camarade et
+clôture une session résolue, valorisant la contribution régulière plutôt que la compétition
+agressive.
+Badges de compétence : déblocage de distinctions par domaine (ex. Dépanneur SQL, Réactif,
+Pédagogue) visibles sur le profil.
+Cahier des Charges Applicatif — SkillSwap (v1.1) Page 2 of 6
+===== PAGE 3 =====
+3.6 Module 6 : Notifications et Gestion de la Sollicitation
+Alertes ciblées : notifications push envoyées uniquement aux utilisateurs ayant activé le statut «
+Disponible » et possédant la compétence associée au SOS.
+Protection contre la surcharge : plafond paramétrable du nombre d'alertes reçues par heure et
+mode « Ne pas déranger » automatique pendant une session active.
+3.7 Module 7 : Historique et Base de Connaissances Personnelle
+Journal des sessions : accès à l'historique complet des sessions passées (en tant que
+demandeur et en tant qu'aidant), incluant les échanges, extraits de code et notes de résolution.
+Favoris / Fiches personnelles : possibilité d'épingler une solution utile dans son espace
+personnel pour la retrouver lors d'un prochain projet ou examen.
+3.8 Module 8 : Modération, Sécurité et Administration
+Signalement et blocage : bouton de signalement d'un comportement inapproprié, de spam ou
+d'une demande de réalisation complète de devoir à la place de l'étudiant.
+Charte d'entraide intégrée : rappel des bonnes pratiques avant la première utilisation (poser une
+question précise, montrer ce que l'on a déjà essayé, respecter le temps de l'aidant).
+Interface d'administration : gestion du catalogue de matières/tags, traitement des signalements,
+suspension de comptes abusifs et tableau de bord des indicateurs d'activité.
+4. Parcours Utilisateurs et Écrans Clés
+4.1 Parcours Nominal (De la publication au déblocage)
+1. Publication : l'étudiant bloqué ouvre l'application, appuie sur « Nouveau SOS », saisit son titre,
+sélectionne le tag technique, colle son extrait de code et publie.
+2. Alerte : les pairs disponibles sur ce tag reçoivent une notification ciblée et voient la demande en
+tête de liste.
+3. Connexion : un aidant accepte le SOS ; une salle de session privée s'ouvre avec un minuteur de
+15 minutes.
+4. Résolution : les deux étudiants échangent par chat (et vocal si nécessaire), identifient la cause
+du blocage et valident la résolution.
+5. Clôture : le demandeur remercie l'aidant, note une courte synthèse et les points d'entraide sont
+attribués.
+4.2 Cartographie des Écrans Principaux
+Écran / Vue Fonction principale Composants clés
+Accueil / Fil
+SOS
+Consulter les demandes d'aide
+ouvertes et publier un SOS.
+Barre de filtres par matière, bouton d'action « Nouveau
+SOS », cartes de demandes, bascule « Disponible ».
+Création
+d'un SOS
+Décrire rapidement son blocage
+technique.
+Champ titre, sélecteur de tags, zone de description, ajout
+de code/image, bouton publier.
+Détail d'un
+SOS
+Comprendre le problème avant
+de proposer son aide.
+Énoncé complet, code formaté, profil bref du demandeur,
+bouton « Proposer mon aide (15 min) ».
+Salle de
+Session
+Résoudre le blocage ensemble
+en temps réel.
+Minuteur 15 min, fil de chat avec blocs de code, bouton
+vocal/partage d'écran (V2), bouton « Clôturer ».
+Cahier des Charges Applicatif — SkillSwap (v1.1) Page 3 of 6
+===== PAGE 4 =====
+Écran / Vue Fonction principale Composants clés
+Profil &
+Historique
+Gérer ses compétences et
+suivre son activité.
+Tags de compétences, statistiques d'entraide, badges,
+historique des sessions et résumés.
+5. Architecture Technique, Modèle de Données et Exigences Non
+Fonctionnelles
+5.1 Stack Technique Retenue
+L'architecture technique repose sur un écosystème unifié en TypeScript de bout en bout, permettant
+de partager les schémas de validation et types métiers entre l'application mobile et le serveur tout en
+assurant une communication temps réel fluide :
+Couche /
+Domaine Technologies retenues Rôle dans l'architecture SkillSwap
+Application
+Mobile
+React Native, TypeScript, Expo (ou
+CLI), React Navigation, TanStack
+Query, Zustand, Zod
+Interface mobile multiplateforme (Android / iOS),
+gestion de l'état local, cache réseau et validation
+des formulaires SOS.
+Backend & API Node.js, TypeScript, Fastify (ou
+Express), Zod, JWT, Argon2 / bcrypt
+Logique métier, authentification sécurisée,
+endpoints REST pour la gestion des profils,
+compétences, demandes SOS et historique.
+Temps Réel Socket.io (WebSockets) Statut de disponibilité en direct, diffusion des
+nouveaux SOS par compétence, messagerie de
+session et minuteur synchronisé (10–15 min).
+Base de
+Données
+PostgreSQL + Prisma (ou Drizzle
+ORM)
+Persistance relationnelle des comptes,
+compétences, demandes SOS, sessions d'entraide,
+évaluations, points et badges.
+Notifications &
+Médias
+Expo Push Notifications / FCM,
+WebRTC (V2), Stockage S3
+Alertes push mobiles ciblées, pièces jointes
+(captures d'erreur) et évolution vers l'audio /
+partage d'écran en version ultérieure.
+5.2 Modèle Logique de Données (PostgreSQL)
+La base de données relationnelle PostgreSQL s'articule autour des entités principales suivantes :
+Table Attributs principaux Rôle et relations
+users id (UUID), email, password_hash, username,
+bio, study_level, is_available, points_balance,
+created_at
+Stocke les comptes utilisateurs, le statut de
+disponibilité en direct et le solde de points
+d'entraide.
+skills id, name, category, slug Référentiel normalisé des matières, langages
+et technologies (ex. Python, SQL, Réseaux,
+React Native).
+user_skills user_id (FK), skill_id (FK), proficiency_level Table de liaison entre utilisateurs et
+compétences maîtrisées pour le filtrage et le
+matching des alertes.
+Cahier des Charges Applicatif — SkillSwap (v1.1) Page 4 of 6
+===== PAGE 5 =====
+Table Attributs principaux Rôle et relations
+sos_requests id (UUID), author_id (FK), title, description,
+code_snippet, urgency, status, created_at,
+expires_at
+Enregistre les demandes d'aide publiées
+et leur cycle de vie (open, in_progress,
+resolved, cancelled).
+sos_skills sos_id (FK), skill_id (FK) Associe 1 à 3 tags techniques à chaque
+demande SOS.
+help_sessions id (UUID), sos_id (FK), requester_id (FK),
+helper_id (FK), started_at, ended_at,
+duration_minutes, resolution_note, rating
+Trace chaque session d'entraide (10–15
+min), les participants, la durée effective,
+le résumé et l'évaluation finale.
+session_messages id (UUID), session_id (FK), sender_id (FK),
+content, code_block, attachment_url,
+sent_at
+Conserve l'historique des échanges
+texte et extraits de code échangés
+pendant la session.
+points_log &
+badges
+id, user_id (FK), session_id (FK),
+delta_points, reason, badge_code,
+awarded_at
+Historise l'attribution des points et le
+déblocage des badges de
+reconnaissance.
+5.3 Endpoints API et Événements Temps Réel
+API REST (HTTP/JSON) : /auth (inscription, connexion, rafraîchissement JWT), /users/me
+(profil, compétences, bascule de disponibilité), /sos (création, liste filtrée, détail, annulation),
+/sessions (historique, clôture et évaluation).
+Événements Socket.io : presence:update (statut disponible), sos:created (diffusion ciblée
+aux aidants compétents), sos:offer / sos:accepted (mise en relation), session:join,
+session:message, session:timer_sync et session:closed.
+5.4 Exigences de Performance, Sécurité et Ergonomie
+Réactivité temps réel : transmission des messages en session et des propositions d'aide avec
+une latence inférieure à 1 seconde dans des conditions réseau standards.
+Sobriété et accessibilité réseau : interfaces légères et compression des captures d'écran afin
+de rester utilisable sur connexion mobile limitée.
+Sécurité et confidentialité : chiffrement des communications (HTTPS/WSS), hachage sécurisé
+des mots de passe, contrôle d'accès strict aux salles de session (limité aux deux participants) et
+conformité à la protection des données personnelles.
+Ergonomie orientée action : parcours de publication d'un SOS ou de proposition d'aide
+réalisable en moins de 3 interactions depuis l'écran d'accueil.
+6. Découpage en Phases de Développement et Livrables
+Phase Périmètre fonctionnel Livrables attendus Durée
+estimée
+Phase 1 : MVP
+(Produit
+Minimum
+Viable)
+Inscription/connexion, profil de compétences,
+publication SOS (texte + code), fil avec
+filtres, mise en relation, chat temps réel et
+minuteur 15 min.
+Application mobile
+fonctionnelle (v1), API
+Node.js + base PostgreSQL
+déployées, guide de test.
+[Ex. 4 à 6
+semaines]
+Cahier des Charges Applicatif — SkillSwap (v1.1) Page 5 of 6
+===== PAGE 6 =====
+Phase Périmètre fonctionnel Livrables attendus Durée
+estimée
+Phase 2 :
+Enrichissement &
+Temps Réel
+Notifications push ciblées par
+compétence, pièces jointes images,
+appel audio et partage d'écran léger,
+résumés de résolution.
+Version bêta ouverte,
+tableau de bord de suivi
+des sessions.
+[Ex. 3 à 4
+semaines]
+Phase 3 :
+Gamification &
+Administration
+Système complet de points et badges,
+console d'administration, outils de
+modération et statistiques d'usage.
+Version de production
+(v1.0) et documentation
+technique.
+[Ex. 2 à 3
+semaines]
+7. Indicateurs de Succès et Gouvernance du Projet
+7.1 Indicateurs Clés de Performance (KPI)
+Temps médian de prise en charge : délai entre la publication d'un SOS et l'acceptation d'un
+aidant (objectif cible : moins de 10 minutes aux heures d'activité).
+Taux de résolution des sessions : pourcentage de sessions clôturées avec le statut « Problème
+résolu ».
+Respect du format court : durée moyenne effective des sessions comprise entre 10 et 20
+minutes.
+Taux de réciprocité : proportion d'utilisateurs actifs ayant à la fois demandé et apporté de l'aide
+sur un mois donné.
+7.2 Pilotage et Validation
+Porteur du projet et architecture : Lazarison — [Compléter les contributeurs techniques :
+Développement Mobile React Native, Backend Node.js / PostgreSQL, Tests & Déploiement].
+Stack technique validée : React Native (TypeScript) • Node.js (TypeScript) + Socket.io •
+PostgreSQL — Version : 1.1.
+Cahier des Charges Applicatif — SkillSwap (v1.1) Page 6 of 6

@@ -1,0 +1,48 @@
+Stack Skill-Swap
+
+1. Mobile (Front-end)
+Framework & Langage : React Native + TypeScript (avec Expo si tu veux gagner du temps sur le build, l'émulation et les notifications push, ou React Native CLI si tu préfères garder le contrôle natif direct).
+
+Navigation : React Navigation (ou Expo Router si tu utilises Expo) pour gérer les écrans principaux : fil des SOS, création d'un SOS, profil & disponibilité, salle de session 10–15 min.
+
+État global & requêtes API : TanStack Query (cache, chargement, mutations REST) + Zustand ou Context API (état léger comme le statut en ligne/disponible ou l'utilisateur connecté).
+
+Temps réel côté mobile : socket.io-client pour écouter les nouvelles demandes SOS, les mises à jour de disponibilité et les événements de session en direct.
+
+Formulaires & validation : React Hook Form + Zod (pour valider les titres de SOS, descriptions courtes, niveaux ou créneaux avant envoi).
+
+2. Back-end & Temps Réel
+Runtime & Langage : Node.js + TypeScript.
+
+Serveur HTTP / API REST : Fastify (très performant et bien typé) ou Express (simple et très répandu).
+
+Validation des entrées : Zod (les schémas peuvent être partagés ou alignés avec le mobile).
+
+Authentification : JWT (access token + refresh token) et hashage des mots de passe avec Argon2 ou bcrypt.
+
+Temps réel : Socket.io (avec gestion de rooms par session SOS et événements de présence / disponibilité).
+
+3. Base de Données & Accès aux Données
+Base relationnelle principale : PostgreSQL.
+
+ORM / Query Builder : Prisma ou Drizzle ORM (tous deux très bien intégrés avec TypeScript et les migrations de schéma).
+
+(Optionnel dès que le besoin se fait sentir) Redis : utile plus tard si tu veux mettre en cache des statuts de présence très fréquents ou gérer des files d'attente/timers distribués.
+
+4. Notifications, Échanges & Médias
+Notifications push mobiles : Expo Push Notifications (si Expo) ou Firebase Cloud Messaging (FCM) pour prévenir un étudiant quand un camarade accepte son SOS ou qu'une demande correspond à une compétence cochée.
+
+Échange pendant la session (10–15 min) :
+
+V1 (MVP) : Chat temps réel via Socket.io + bloc de partage d'extrait de code (texte/syntaxe simple) + minuteur synchronisé de 10–15 minutes.
+
+V2 (Évolution) : WebRTC (ou SDK audio/visio dédié) pour l'audio direct ou le partage d'écran une fois le cœur du produit validé.
+
+Stockage d'images / captures de bugs (V1/V2) : Stockage objet compatible S3 (ou service managé) si tu permets de joindre une capture d'écran d'erreur.
+
+5. Outils de Dev, Qualité & Déploiement
+Éditeur & outils : VS Code, Git / GitHub (avec séparation claire mobile/ et backend/ dans un monorepo ou deux dépôts).
+
+Client base de données : pgAdmin ou psql (et extension VS Code PostgreSQL si pratique).
+
+Conteneurisation & déploiement : Docker pour lancer facilement PostgreSQL (et le backend) en local, puis hébergement de l'API + base PostgreSQL sur un service cloud adapté à ton budget/besoin.
